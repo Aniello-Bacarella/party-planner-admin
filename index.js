@@ -139,6 +139,31 @@ function PartyForm() {
   <input type='text' name='location' placeholder='Location' required />
   <button type='submit'>Create Party</button>
   `;
+
+  $form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData($form);
+    const newParty = {
+      name: formData.get("name"),
+      description: formData.get("description"),
+      date: new Date(formData.get("date")).toISOString(),
+      location: formData.get("location"),
+    };
+
+    try {
+      await fetch(API + "/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newParty),
+      });
+      await getParties();
+      $form.reset();
+    } catch (error) {
+      console.error("Error creating party:", error);
+    }
+  });
+
+  return $form;
 }
 
 // === Render ===
@@ -151,6 +176,9 @@ function render() {
         <h2>Upcoming Parties</h2>
         <PartyList></PartyList>
       </section>
+      <section>
+      <PartyForm></PartyForm>
+      </section>
       <section id="selected">
         <h2>Party Details</h2>
         <SelectedParty></SelectedParty>
@@ -159,6 +187,7 @@ function render() {
   `;
 
   $app.querySelector("PartyList").replaceWith(PartyList());
+  $app.querySelector("PartyForm").replaceWith(PartyForm());
   $app.querySelector("SelectedParty").replaceWith(SelectedParty());
 }
 
