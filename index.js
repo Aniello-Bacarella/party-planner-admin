@@ -1,6 +1,6 @@
 // === Constants ===
 const BASE = "https://fsa-crud-2aa9294fe819.herokuapp.com/api";
-const COHORT = ""; // Make sure to change this!
+const COHORT = "2508-FTB-CT-WEB-PT"; // Make sure to change this!
 const API = BASE + COHORT;
 
 // === State ===
@@ -126,6 +126,19 @@ function GuestList() {
   $ul.replaceChildren(...$guests);
 
   return $ul;
+}
+
+function PartyForm() {
+  const $form = document.createElement("form");
+
+  $form.innerHTML = `
+  <h2> Add New Party</h2>
+  <input type='text' name='name' placeholder='Name' required /> 
+  <textarea name='description' placeholder='Description' required></textarea>
+  <input type='date' name='date' required />
+  <input type='text' name='location' placeholder='Location' required />
+  <button type='submit'>Create Party</button>
+  `;
 }
 
 // === Render ===
