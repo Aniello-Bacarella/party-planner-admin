@@ -102,9 +102,19 @@ function SelectedParty() {
     <address>${selectedParty.location}</address>
     <p>${selectedParty.description}</p>
     <GuestList></GuestList>
+    <button id='delete-btn'>Delete Party</button>
   `;
   $party.querySelector("GuestList").replaceWith(GuestList());
 
+  $party.querySelector("#delete-btn").addEventListener("click", async () => {
+    try {
+      await fetch(API + "/events/" + selectedParty.id, { method: "DELETE" });
+      selectedParty = null;
+      await getParties();
+    } catch (err) {
+      console.error("Error deleting party:", err);
+    }
+  });
   return $party;
 }
 
